@@ -1,0 +1,14 @@
+.gdd-browser-profile/
+.codex-fetch-analysis/
+artifacts/
+__pycache__/
+*.pyc
+
+# 凭证服务敏感文件
+.env
+data/
+logs/
+
+# 生成产物
+graphify-out/
+*.zip

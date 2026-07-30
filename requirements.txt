@@ -1,0 +1,6 @@
+# 开发/研究环境依赖；生产服务仅安装 requirements-server.txt。
+-r requirements-server.txt
+
+playwright>=1.54,<2
+pytest>=8,<9
+httpx>=0.27,<1
