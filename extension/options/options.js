@@ -4,7 +4,7 @@
  */
 
 const DEFAULTS = {
-  serverUrl: "http://localhost:8900",
+  serverUrl: "https://glin.v-ma.com",
   apiKey: "",
 };
 

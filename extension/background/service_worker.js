@@ -9,7 +9,7 @@ const FETCH_ALARM_NAME = "fetch-credentials";
 const RETRY_ALARM_NAME = "retry-fetch";
 const EXPIRY_ALARM_NAME = "credential-expiry";
 const CREDENTIAL_RULE_ID = 1;
-const DEFAULT_SERVER = "http://localhost:8900";
+const DEFAULT_SERVER = "https://glin.v-ma.com";
 const DEFAULT_INTERVAL_MIN = 30;
 
 let _fetching = false;

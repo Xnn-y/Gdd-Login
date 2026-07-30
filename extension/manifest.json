@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "GDD Credential Helper",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "广大大凭证共享插件：自动注入三因子，免登录使用付费功能",
   "permissions": [
     "storage",

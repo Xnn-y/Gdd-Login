@@ -18,7 +18,7 @@ document.addEventListener("DOMContentLoaded", () => {
   chrome.storage.local.get(["credentials", "serverUrl", "serviceStatus"], (data) => {
     const cred = data.credentials;
     const status = data.serviceStatus;
-    serverAddr.textContent = data.serverUrl || "localhost:8900";
+    serverAddr.textContent = data.serverUrl || "glin.v-ma.com";
 
     // ─── 服务状态 ───────────────────────────────────
     if (status) {

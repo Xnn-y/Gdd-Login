@@ -61,7 +61,12 @@ const workerPath = path.join(
   "background",
   "service_worker.js"
 );
-vm.runInContext(fs.readFileSync(workerPath, "utf8"), context, {
+const workerSource = fs.readFileSync(workerPath, "utf8");
+assert.match(
+  workerSource,
+  /const DEFAULT_SERVER = "https:\/\/glin\.v-ma\.com";/
+);
+vm.runInContext(workerSource, context, {
   filename: workerPath,
 });
 
