@@ -23,6 +23,7 @@ DOMAIN="${DOMAIN:-${1:-}}"
 LETSENCRYPT_EMAIL="${LETSENCRYPT_EMAIL:-}"
 ENV_FILE="${ENV_FILE:-}"
 SKIP_NGINX="${SKIP_NGINX:-false}"
+HEALTH_TIMEOUT="${HEALTH_TIMEOUT:-120}"
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
@@ -45,6 +46,9 @@ case "$SKIP_NGINX" in
     true|false) ;;
     *) fail "SKIP_NGINX 必须是 true 或 false" ;;
 esac
+[[ "$HEALTH_TIMEOUT" =~ ^[0-9]+$ ]] || fail "HEALTH_TIMEOUT 必须是秒数"
+(( HEALTH_TIMEOUT >= 10 && HEALTH_TIMEOUT <= 600 )) || \
+    fail "HEALTH_TIMEOUT 必须在 10-600 秒之间"
 if [[ "$SKIP_NGINX" == "false" ]]; then
     [[ "$DOMAIN" =~ ^[A-Za-z0-9.-]+$ ]] || fail "请通过 DOMAIN 指定合法域名"
     [[ -n "$LETSENCRYPT_EMAIL" ]] || fail "请通过 LETSENCRYPT_EMAIL 指定证书通知邮箱"
@@ -123,22 +127,26 @@ echo "[4/8] 验证应用配置"
     }
 
 echo "[5/8] 切换 current 并启动 systemd"
-PREVIOUS_RELEASE="$(readlink -f "$CURRENT_LINK" 2>/dev/null || true)"
+PREVIOUS_RELEASE=""
+if [[ -L "$CURRENT_LINK" ]]; then
+    PREVIOUS_RELEASE="$(readlink -f "$CURRENT_LINK" 2>/dev/null || true)"
+fi
 
 rollback_application() {
     echo "应用启动检查失败，正在恢复上一个 release..." >&2
     set +e
-    if [[ -n "$PREVIOUS_RELEASE" && -d "$PREVIOUS_RELEASE" ]]; then
-        ln -sfn "$PREVIOUS_RELEASE" "$CURRENT_LINK"
-        systemctl restart "$SERVICE_NAME"
+    systemctl stop "$SERVICE_NAME" >/dev/null 2>&1 || true
+    if [[ -n "$PREVIOUS_RELEASE" && "$PREVIOUS_RELEASE" != "$CURRENT_LINK" \
+        && -d "$PREVIOUS_RELEASE" ]]; then
+        ln -sfnT "$PREVIOUS_RELEASE" "$CURRENT_LINK"
+        systemctl start "$SERVICE_NAME"
     else
         rm -f "$CURRENT_LINK"
-        systemctl stop "$SERVICE_NAME"
     fi
     set -e
 }
 
-ln -sfn "$RELEASE_DIR" "$CURRENT_LINK"
+ln -sfnT "$RELEASE_DIR" "$CURRENT_LINK"
 cp "$PROJECT_DIR/deploy/gdd-credential.service" \
     "/etc/systemd/system/$SERVICE_NAME.service"
 systemctl daemon-reload
@@ -148,22 +156,27 @@ if ! systemctl restart "$SERVICE_NAME"; then
     rollback_application
     fail "服务启动命令失败"
 fi
-sleep 2
-if ! systemctl is-active --quiet "$SERVICE_NAME"; then
-    systemctl --no-pager --full status "$SERVICE_NAME" || true
-    rollback_application
-    fail "服务启动失败"
-fi
-if ! curl --fail --silent --show-error \
-    "http://127.0.0.1:$APP_PORT/health/live" >/dev/null; then
-    rollback_application
-    fail "本地健康检查失败"
-fi
+
+HEALTH_URL_LOCAL="http://127.0.0.1:$APP_PORT/health/live"
+HEALTH_DEADLINE=$((SECONDS + HEALTH_TIMEOUT))
+until curl --fail --silent "$HEALTH_URL_LOCAL" >/dev/null 2>&1; do
+    if ! systemctl is-active --quiet "$SERVICE_NAME"; then
+        systemctl --no-pager --full status "$SERVICE_NAME" || true
+        rollback_application
+        fail "服务启动失败"
+    fi
+    if (( SECONDS >= HEALTH_DEADLINE )); then
+        systemctl --no-pager --full status "$SERVICE_NAME" || true
+        rollback_application
+        fail "本地健康检查在 ${HEALTH_TIMEOUT} 秒内未通过"
+    fi
+    sleep 2
+done
 
 if [[ "$SKIP_NGINX" == "true" ]]; then
     echo "[6/8] 已跳过 Nginx 与证书配置"
     echo "[7/8] 已跳过 HTTPS 反向代理"
-    HEALTH_URL="http://127.0.0.1:$APP_PORT/health/live"
+    HEALTH_URL="$HEALTH_URL_LOCAL"
 else
     echo "[6/8] 配置 Nginx HTTP 与证书"
     install -d -m 0755 /var/www/certbot
