@@ -57,7 +57,7 @@ Gdd/
 │       ├── __init__.py
 │       └── http_client.py         # 封装 requests，带浏览器指纹头
 │
-├── extension/                     # 浏览器插件（Chrome MV3）
+├── glog/                          # 浏览器插件（Chrome MV3）
 │   ├── manifest.json              # 插件清单
 │   ├── background/
 │   │   └── service_worker.js      # 后台服务（定时拉取凭证、状态管理）

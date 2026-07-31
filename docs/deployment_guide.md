@@ -270,19 +270,19 @@ systemctl list-timers | grep certbot
 
 ## 8. Chrome 扩展部署
 
-扩展版本为 `1.1.0`，使用 Manifest V3 `declarativeNetRequest` 动态规则修改广大大 `/napi/` 请求头，不再通过页面 DOM 事件传递凭证。
+扩展版本为 `1.1.1`，使用 Manifest V3 `declarativeNetRequest` 动态规则修改广大大 `/napi/` 请求头，不再通过页面 DOM 事件传递凭证。
 
 打包前：
 
 ```powershell
-python -m json.tool extension/manifest.json
-node --check extension/background/service_worker.js
-node --check extension/options/options.js
+python -m json.tool glog/manifest.json
+node --check glog/background/service_worker.js
+node --check glog/options/options.js
 ```
 
 在 Chrome 中先使用“加载已解压的扩展程序”进行预发布验证。设置页面填写：
 
-- `https://gdd.example.com`
+- `https://glin.v-ma.com`
 - 分配给该客户端的 API Key
 
 保存时 Chrome 会请求该服务器域名的最小访问权限。生产服务器必须使用 HTTPS；只有 `localhost`/`127.0.0.1` 允许 HTTP。
@@ -295,7 +295,7 @@ node --check extension/options/options.js
 4. 断开凭证服务后 badge 进入降级状态，未过期缓存继续工作。
 5. 缓存过期后动态请求头规则自动移除。
 
-确认预发布无误后再重新生成 `extension.zip`，不要复用仓库中旧的压缩包。
+确认预发布无误后再重新生成 `glog.zip`，不要复用旧的压缩包。
 
 ## 9. 回滚
 
