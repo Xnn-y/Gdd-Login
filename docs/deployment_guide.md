@@ -299,6 +299,38 @@ node --check glog/options/options.js
 
 ## 9. 回滚
 
+### 9.1 更换生产账号
+
+当前账号 VIP 到期或凭证失效时，在服务器拉取包含脚本的最新代码后运行：
+
+```bash
+cd /root/gdd-source
+sudo bash deploy/update_account.sh
+```
+
+脚本只要求交互输入新账号和密码，并会自动：
+
+1. 保留现有 API Key、端口及其他生产配置；
+2. 沿用当前稳定 `DEVICE_ID`，缺失时自动生成；
+3. 删除 `credentials*.json` 旧凭证，不删除 `stats.json`；
+4. 重启 `gdd-credential` 并等待 `/health/ready`；
+5. 登录或启动失败时恢复原 `.env` 并重新启动服务；
+6. 如果 `/root/gdd.env` 已存在，同步更新该配置，防止以后部署覆盖新账号。
+
+脚本会把账号池切换为一个新账号。密码使用隐藏输入，不会显示在终端或脚本日志中。
+
+验证：
+
+```bash
+systemctl is-active gdd-credential
+curl -fsS https://glin.v-ma.com/health/ready
+journalctl -u gdd-credential -n 30 --no-pager
+```
+
+预期服务为 `active`，就绪接口返回 `status=ready`。
+
+### 9.2 回滚应用版本
+
 查看可用版本：
 
 ```bash
