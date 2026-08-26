@@ -1,5 +1,6 @@
 .gdd-browser-profile/
 .codex-fetch-analysis/
+.qoder/
 artifacts/
 __pycache__/
 *.pyc

@@ -496,9 +496,9 @@ A登录并成功查询
 
 ## 13. 相关文件
 
-- `docs/guangdada_fetch_chain.md`：展示广告 Fetch 链路详细版；
-- `docs/guangdada_fetch_chain_brief.md`：Fetch 链路简版；
-- `docs/guangdada_data_source_osint.md`：数据来源和采集链路 OSINT；
+- `docs/research/fetch-chain.md`：展示广告 Fetch 链路详细版；
+- `docs/architecture/fetch-chain-brief.md`：Fetch 链路简版；
+- `docs/research/data-sources.md`：数据来源和采集链路 OSINT；
 - `artifacts/gdd-fetch-chain-summary.json`：脱敏动态请求摘要；
 - `artifacts/gdd-source-clues.json`：前端脚本静态线索。
 
@@ -511,4 +511,3 @@ A登录并成功查询
 - SocialPeta Ad Intelligence：<https://socialpeta.com/en/product/ad-intelligence>
 - SocialPeta 隐私政策：<https://socialpeta.com/en/privacy-policy>
 - ZingFront 公司介绍：<https://zingfront.com/about/>
-

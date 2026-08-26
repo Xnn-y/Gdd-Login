@@ -6,7 +6,7 @@
 
 ## 组件职责
 
-- `glog/`：Edge / Chrome 扩展，负责页面交互和调用凭证服务。
+- `extension/`：Edge / Chrome 扩展，负责页面交互和调用凭证服务。
 - `server/main.py`：FastAPI 应用入口和账号池生命周期。
 - `server/api/routes.py`：健康检查、凭证、刷新和统计接口。
 - `server/auth/`：登录、账号池和凭证维护。
@@ -48,7 +48,7 @@ bash -n deploy/update_account.sh
 
 ## 部署与账号切换
 
-完整流程见 [`deployment_guide.md`](./deployment_guide.md)。部署前先确认当前调用情况、目标版本和回滚方式，部署后检查 systemd 状态、live、ready、鉴权和扩展实际调用。
+完整流程见 [`operations/deployment.md`](./operations/deployment.md)。部署前先确认当前调用情况、目标版本和回滚方式，部署后检查 systemd 状态、live、ready、鉴权和扩展实际调用。
 
 账号 VIP 到期或凭证失效时，可以使用 `deploy/update_account.sh` 交互切换账号。脚本会：
 
@@ -62,7 +62,7 @@ bash -n deploy/update_account.sh
 ## 扩展维护
 
 - 平台页面、接口或权限变化后，优先保存脱敏诊断并定位实际失败边界。
-- 修改 `glog/` 后重新加载解压缩扩展，验证设置、后台 worker、目标页面和错误反馈。
+- 修改 `extension/` 后重新加载解压缩扩展，验证设置、后台 worker、目标页面和错误反馈。
 - 重新生成分发包，并确认包内不含 `.env`、账号密码、Cookie、日志或本地分析产物。
 - Edge 和 Chrome 是当前主要浏览器；权限、Manifest 或 service worker 行为变化需分别抽查。
 

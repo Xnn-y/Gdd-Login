@@ -53,7 +53,7 @@ if [[ "$SKIP_NGINX" == "false" ]]; then
     [[ "$DOMAIN" =~ ^[A-Za-z0-9.-]+$ ]] || fail "请通过 DOMAIN 指定合法域名"
     [[ -n "$LETSENCRYPT_EMAIL" ]] || fail "请通过 LETSENCRYPT_EMAIL 指定证书通知邮箱"
 fi
-[[ -f "$PROJECT_DIR/requirements-server.txt" ]] || fail "请从项目根目录执行部署"
+[[ -f "$PROJECT_DIR/requirements.txt" ]] || fail "请从项目根目录执行部署"
 
 echo "[1/8] 安装系统依赖"
 export DEBIAN_FRONTEND=noninteractive
@@ -103,7 +103,7 @@ RELEASE_ID="$(date -u +%Y%m%d%H%M%S)-$GIT_SHA"
 RELEASE_DIR="$RELEASES_DIR/$RELEASE_ID"
 install -d -m 0750 -o "$APP_USER" -g "$APP_USER" "$RELEASE_DIR"
 cp -a "$PROJECT_DIR/server" "$RELEASE_DIR/server"
-cp "$PROJECT_DIR/requirements-server.txt" "$RELEASE_DIR/"
+cp "$PROJECT_DIR/requirements.txt" "$RELEASE_DIR/"
 ln -s "$SHARED_DIR/.env" "$RELEASE_DIR/.env"
 ln -s "$SHARED_DIR/data" "$RELEASE_DIR/data"
 ln -s "$SHARED_DIR/logs" "$RELEASE_DIR/logs"
@@ -112,7 +112,7 @@ chown -R "$APP_USER:$APP_USER" "$RELEASE_DIR"
 python3 -m venv "$RELEASE_DIR/venv"
 "$RELEASE_DIR/venv/bin/pip" install --upgrade pip -q
 "$RELEASE_DIR/venv/bin/pip" install \
-    -r "$RELEASE_DIR/requirements-server.txt" -q
+    -r "$RELEASE_DIR/requirements.txt" -q
 chown -R "$APP_USER:$APP_USER" "$RELEASE_DIR/venv"
 
 echo "[4/8] 验证应用配置"

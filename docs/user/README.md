@@ -4,7 +4,7 @@
 
 ## 1. 安装插件
 
-1. 解压管理员提供的 `glog.zip`，解压后不要删除或移动文件夹。
+1. 解压管理员提供的扩展 ZIP，解压后不要删除或移动文件夹。
 2. 打开浏览器扩展管理页面：
    - Chrome：`chrome://extensions`
    - Edge：`edge://extensions`

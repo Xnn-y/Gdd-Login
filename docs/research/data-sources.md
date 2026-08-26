@@ -229,10 +229,10 @@ FAQ 明确说：
 
 ## 7. 可复现实验
 
-仓库中的 `analyze_gdd_sources.py` 可对公开 `main.*.js` 做静态分析：
+仓库中的 `tools/research/analyze_gdd_sources.py` 可对公开 `main.*.js` 做静态分析：
 
 ```powershell
-python analyze_gdd_sources.py .codex-fetch-analysis\main.170cb7df.js `
+python tools/research/analyze_gdd_sources.py .codex-fetch-analysis\main.170cb7df.js `
   -o artifacts\gdd-source-clues.json
 ```
 

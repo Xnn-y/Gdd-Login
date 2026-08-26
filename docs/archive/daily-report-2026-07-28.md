@@ -1,5 +1,7 @@
 # 日报 2026-07-28：广大大多设备共用方案验证
 
+> 历史快照：本文记录当日实验结果，路径与命名可能已变化；当前结构以根 README 和 `docs/README.md` 为准。
+
 ## 今日目标
 
 验证广大大（guangdada.net）多浏览器/多设备共用一个付费账号的可行性，并找到可落地的操作方案。
@@ -57,7 +59,7 @@ x-nbs-user-token:   user-token（登录时生成）
 
 ## 更新的文档
 
-- `docs/guangdada_multi_device_solution.md` — 新增三因子绑定机制、多浏览器方案、实验 7/8/9
+- `docs/architecture/multi-device.md` — 三因子绑定机制、多浏览器方案、实验 7/8/9
 
 ## 当前有效凭证
 

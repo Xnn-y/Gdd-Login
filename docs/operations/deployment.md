@@ -136,7 +136,7 @@ python3 -c 'import secrets; print(secrets.token_urlsafe(32))'
 确认以下文件存在：
 
 ```bash
-test -f requirements-server.txt
+test -f requirements.txt
 test -f deploy/setup.sh
 test -f deploy/gdd-credential.service
 ```
@@ -201,8 +201,8 @@ sudo SKIP_NGINX=true \
 
 如果不希望脚本安装或管理 Nginx，可以只参考模板：
 
-- 首次签证书：[nginx-gdd-http.conf](../deploy/nginx-gdd-http.conf)
-- 正式 HTTPS：[nginx-gdd.conf](../deploy/nginx-gdd.conf)
+- 首次签证书：[nginx-gdd-http.conf](../../deploy/nginx-gdd-http.conf)
+- 正式 HTTPS：[nginx-gdd.conf](../../deploy/nginx-gdd.conf)
 
 需要替换：
 
@@ -275,9 +275,9 @@ systemctl list-timers | grep certbot
 打包前：
 
 ```powershell
-python -m json.tool glog/manifest.json
-node --check glog/background/service_worker.js
-node --check glog/options/options.js
+python -m json.tool extension/manifest.json
+node --check extension/background/service_worker.js
+node --check extension/options/options.js
 ```
 
 在 Chrome 中先使用“加载已解压的扩展程序”进行预发布验证。设置页面填写：
@@ -295,7 +295,7 @@ node --check glog/options/options.js
 4. 断开凭证服务后 badge 进入降级状态，未过期缓存继续工作。
 5. 缓存过期后动态请求头规则自动移除。
 
-确认预发布无误后再重新生成 `glog.zip`，不要复用旧的压缩包。
+确认预发布无误后，再从 `extension/` 重新生成分发 ZIP，不要复用本地旧压缩包。ZIP 属于发布产物，不提交到源码仓库。
 
 ## 9. 回滚
 

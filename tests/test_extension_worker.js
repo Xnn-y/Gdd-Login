@@ -57,7 +57,7 @@ vm.createContext(context);
 const workerPath = path.join(
   __dirname,
   "..",
-  "glog",
+  "extension",
   "background",
   "service_worker.js"
 );

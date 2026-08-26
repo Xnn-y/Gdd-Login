@@ -14,7 +14,7 @@ Edge / Chrome 扩展
   -> 广大大数据接口
 ```
 
-- 扩展源码位于 `glog/`。
+- 扩展源码位于 `extension/`。
 - FastAPI 入口是 `server.main:app`，默认端口由环境变量配置。
 - `/health/live` 检查进程存活，`/health/ready` 检查是否至少有一个可用账号。
 - `/credentials`、`/refresh` 等业务接口要求 `X-API-Key`。
@@ -23,14 +23,15 @@ Edge / Chrome 扩展
 ## 仓库结构
 
 ```text
-glog/                       # 浏览器扩展源码
+extension/                  # 浏览器扩展源码
 server/                     # FastAPI 凭证服务
 tests/                      # Python 与扩展回归测试
 deploy/                     # systemd、Nginx、发布与运维脚本
-docs/                       # 使用、架构、部署和研究文档
+tools/research/             # 上游链路研究与脱敏分析工具
+docs/                       # 分层后的使用、架构、运维、研究和历史文档
 .env.example                # 脱敏配置模板
-requirements-server.txt     # 服务端依赖
-glog.zip                    # 当前扩展分发包；更新源码后需重新生成
+requirements.txt            # 生产服务依赖
+requirements-dev.txt        # 开发、测试与研究依赖
 ```
 
 `data/`、`logs/`、`.env`、浏览器 profile 和抓取分析产物只属于本地或服务器运行环境，不应提交。
@@ -42,7 +43,7 @@ glog.zip                    # 当前扩展分发包；更新源码后需重新�
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements-server.txt
+python -m pip install -r requirements-dev.txt
 Copy-Item .env.example .env
 ```
 
@@ -70,19 +71,19 @@ bash -n deploy/update_account.sh
 ## 扩展使用
 
 1. 在 Edge 或 Chrome 的扩展管理页打开开发人员模式。
-2. 选择“加载解压缩的扩展”，加载 `glog/`。
+2. 选择“加载解压缩的扩展”，加载 `extension/`。
 3. 在扩展设置中填写服务地址和 API Key。
 4. 先验证服务健康状态，再在目标页面验证数据获取。
 
-正式分发时应由当前源码重新打包，不能只修改 `glog.zip` 而不更新源码和版本记录。
+正式分发 ZIP 是构建产物，不纳入 Git。每次都应从当前 `extension/` 重新生成并附带版本说明，不能用本地旧压缩包代替源码记录。
 
 ## 文档
 
 - [文档导航](./docs/README.md)
 - [维护与接手说明](./docs/HANDOFF.md)
-- [用户说明](./docs/user_guide.md)
-- [生产部署指南](./docs/deployment_guide.md)
-- [数据获取链路](./docs/guangdada_fetch_chain.md)
+- [用户说明](./docs/user/README.md)
+- [生产部署指南](./docs/operations/deployment.md)
+- [数据获取链路](./docs/research/fetch-chain.md)
 
 ## 安全边界
 

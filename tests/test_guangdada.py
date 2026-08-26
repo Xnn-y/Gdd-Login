@@ -2,14 +2,14 @@ from __future__ import annotations
 
 import unittest
 
-from analyze_gdd_sources import extract_channels, extract_endpoints
-from capture_fetch_chain import (
+from tools.research.analyze_gdd_sources import extract_channels, extract_endpoints
+from tools.research.capture_fetch_chain import (
     decode_post_data,
     redact_headers,
     redact_url,
     redact_value,
 )
-from guangdada_api import CreativeQuery
+from tools.research.guangdada_api import CreativeQuery
 
 
 class BundleAnalysisTests(unittest.TestCase):

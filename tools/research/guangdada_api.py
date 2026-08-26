@@ -16,7 +16,7 @@
     GDD_TIMEZONE         可选，默认 +0800
 
 示例：
-    python guangdada_api.py --page-size 10 --output artifacts/creative-page-1.json
+    python tools/research/guangdada_api.py --page-size 10 --output artifacts/creative-page-1.json
 """
 
 from __future__ import annotations

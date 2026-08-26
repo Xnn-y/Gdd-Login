@@ -388,7 +388,7 @@ POST /napi/v1/creative/get-result-count
 ### 8.1 安装
 
 ```powershell
-python -m pip install -r requirements.txt
+python -m pip install -r requirements-dev.txt
 python -m playwright install chrome
 ```
 
@@ -398,7 +398,7 @@ python -m playwright install chrome
 ### 8.2 运行
 
 ```powershell
-python capture_fetch_chain.py
+python tools/research/capture_fetch_chain.py
 ```
 
 脚本会：
@@ -415,7 +415,7 @@ python capture_fetch_chain.py
 自定义输出：
 
 ```powershell
-python capture_fetch_chain.py `
+python tools/research/capture_fetch_chain.py `
   --output artifacts/gdd-fetch-chain.json `
   --settle-ms 8000 `
   --max-body-bytes 512000
@@ -439,7 +439,7 @@ python capture_fetch_chain.py `
 需要全部请求元数据时：
 
 ```powershell
-python capture_fetch_chain.py --include-all-requests
+python tools/research/capture_fetch_chain.py --include-all-requests
 ```
 
 如在 Codex 内置浏览器中直接抓取，需要在 Codex 设置的 Browser 部分开启
@@ -448,7 +448,7 @@ Developer mode 和完整 CDP 权限。2026-07-24 的动态结果已经通过该�
 
 ## 9. API 回放客户端
 
-`guangdada_api.py` 用于在你自己的有权账号下复现核心请求。它不内置任何 token。
+`tools/research/guangdada_api.py` 用于在你自己的有权账号下复现核心请求。它不内置任何 token。
 
 PowerShell 示例：
 
@@ -457,7 +457,7 @@ $env:GDD_USER_TOKEN = "<当前会话的 x-nbs-user-token>"
 $env:GDD_DEVICE_ID = "<当前会话的 x-device-id>"
 $env:GDD_PRODUCT_ID = "2"
 
-python guangdada_api.py `
+python tools/research/guangdada_api.py `
   --page 1 `
   --page-size 10 `
   --days 30 `
@@ -477,7 +477,7 @@ $env:GDD_AUTHORIZATION = "<当前 Authorization>"
 完整初始化和列表链：
 
 ```powershell
-python guangdada_api.py --page-size 10 --full-chain
+python tools/research/guangdada_api.py --page-size 10 --full-chain
 ```
 
 ## 10. 安全和边界
